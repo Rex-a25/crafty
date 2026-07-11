@@ -1,0 +1,289 @@
+IMPORTANT
+
+Do not begin coding immediately.
+
+First:
+
+1. Analyze every uploaded PDF.
+2. Identify all fields that collect user information.
+3. Identify duplicated fields across documents.
+4. Design the optimal user journey.
+5. Explain how one set of user inputs will populate all required documents.
+6. Recommend any improvements to reduce duplicate data entry.
+7. Produce a wireframe of the complete consultation workflow.
+8. Wait for my approval before generating any code.
+
+The objective is to create the best possible user experience while ensuring that one guided consultation produces all required documents automatically.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+You are the lead product designer and senior Next.js engineer for this project.
+
+We have completed the migration of our Event Craft landing page into Next.js.
+
+The next task is NOT to simply display PDF files.
+
+Instead, redesign the consultation experience into a premium guided application that uses the existing PDF documents only as the source of truth for the information we collect.
+
+## IMPORTANT
+
+Users should NEVER be asked to download or fill PDF documents manually.
+
+Instead:
+
+• Convert every fillable field inside the PDFs into responsive web forms.
+
+• The original PDFs become templates only.
+
+• After submission, our backend will generate completed PDFs automatically.
+
+Do NOT build PDF generation yet.
+
+Only build the frontend workflow and prepare it for backend integration.
+
+----------------------------------------
+
+USER JOURNEY
+
+Landing Page
+
+↓
+
+Click "Initiate Consultation"
+
+↓
+
+Multi-step consultation workflow
+
+↓
+
+Review
+
+↓
+
+Submit
+
+↓
+
+Success Screen
+
+↓
+
+Download Copy (future backend)
+
+----------------------------------------
+
+STEP 1
+
+Collect basic client information.
+
+Only ask for:
+
+- Company
+- Contact Person
+- Email
+- Phone
+- Department
+- Event Type
+
+This information should automatically populate every future document where required.
+
+----------------------------------------
+
+STEP 2
+
+Display the Vendor Policy Statement.
+
+This is an information page.
+
+Do NOT make the user download it.
+
+Render it beautifully as a modern web page.
+
+At the bottom include:
+
+☐ I have read and understood the Vendor Policy Statement.
+
+The Continue button remains disabled until checked.
+
+----------------------------------------
+
+STEP 3
+
+Convert the Corporate Event Requisition PDF into a responsive multi-section web form.
+
+Do NOT embed the PDF.
+
+Extract every field from the document.
+
+Group related fields into logical sections such as:
+
+Client
+
+Event
+
+Venue
+
+Catering
+
+Branding
+
+Logistics
+
+Accommodation
+
+Budget
+
+Use an excellent UX.
+
+Show progress.
+
+Autosave state.
+
+Validate required fields.
+
+----------------------------------------
+
+STEP 4
+
+Convert the Vendor Partnership Agreement into an interactive agreement page.
+
+Render the agreement as HTML.
+
+Highlight important clauses.
+
+At the bottom include:
+
+☐ I agree to the Vendor Partnership Agreement.
+
+Digital Signature
+
+Date
+
+Typed Name
+
+----------------------------------------
+
+STEP 5
+
+Convert the Vendor Code of Conduct into another agreement page.
+
+Render the content beautifully.
+
+At the bottom include:
+
+☐ I agree to comply.
+
+Digital Signature
+
+Date
+
+Typed Name
+
+----------------------------------------
+
+STEP 6
+
+Review Screen
+
+Display all information entered.
+
+Allow editing any section.
+
+Nothing should be submitted yet.
+
+----------------------------------------
+
+STEP 7
+
+Submission Screen
+
+For now:
+
+simulate submission.
+
+Later the backend will:
+
+• Save to MongoDB
+
+• Generate PDFs
+
+• Email Event Craft
+
+• Email the client
+
+• Provide download
+
+Build this screen so backend integration can be plugged in later.
+
+----------------------------------------
+
+DESIGN REQUIREMENTS
+
+Maintain the premium editorial aesthetic already established on the landing page.
+
+The consultation should feel like a luxury enterprise onboarding experience.
+
+Use:
+
+• elegant spacing
+
+• subtle animations
+
+• progress indicator
+
+• section transitions
+
+• premium typography
+
+Do NOT make it look like a government form.
+
+----------------------------------------
+
+TECHNICAL REQUIREMENTS
+
+Use:
+
+Next.js App Router
+
+TypeScript
+
+Reusable React components
+
+React Hook Form
+
+Zod validation
+
+Context or Zustand for form state
+
+Autosave draft state
+
+Component-based architecture
+
+Prepare the codebase for future:
+
+Node.js API
+
+MongoDB
+
+Digital signature storage
+
+PDF generation
+
+Email delivery
+
+Authentication
+
+Client portal
+
+----------------------------------------
+
+VERY IMPORTANT
+
+The final goal is that one set of user inputs populates all required documents automatically.
+
+The user should only complete ONE guided consultation.
+
+They should never have to think about individual PDFs.
+
+Every decision should prioritize a premium user experience over simply reproducing the original documents.

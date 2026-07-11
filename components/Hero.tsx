@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import Link from 'next/link';
 
 export default function Hero() {
   return (
@@ -11,8 +12,9 @@ export default function Hero() {
             <p className="text-body-large">
               Your trusted partner for corporate events in Nigeria. We engineer impeccable experiences with an exclusive focus on organizational excellence.
             </p>
-            <div>
-              <a href="#contact" className="btn-primary">Initiate Consultation</a>
+            <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
+              <Link href="/consultation" className="btn-primary">Initiate Consultation</Link>
+              <Link href="/brochure" className="btn-outline">Download Brochure</Link>
             </div>
           </div>
           <div className="hero-image-wrapper">
@@ -30,4 +32,3 @@ export default function Hero() {
     </section>
   );
 }
-

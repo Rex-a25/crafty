@@ -1,3 +1,5 @@
+import Link from 'next/link';
+
 export default function Packages() {
   return (
     <section className="packages-section section-padding" id="packages">
@@ -6,7 +8,7 @@ export default function Packages() {
           <span className="text-eyebrow">Bespoke Solutions</span>
           <h2 className="title-section">Service Packages</h2>
           <p className="text-body-large">
-            Flexible packages tailored to organizational needs. Pricing scales based on attendee volume.
+            Flexible packages tailored to organizational needs. Pricing scales based on attendee volume. For full options and pricing structures, <Link href="/brochure" style={{ color: 'var(--gold)', textDecoration: 'underline', fontWeight: 600 }}>view our corporate brochure</Link>.
           </p>
         </div>
         <div className="packages-grid">
@@ -52,4 +54,3 @@ export default function Packages() {
     </section>
   );
 }
-
