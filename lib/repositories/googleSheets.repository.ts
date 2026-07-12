@@ -5,7 +5,9 @@ import { config } from '@/config';
 export class GoogleSheetsRepository implements ApplicationRepository {
   private getAuthClient() {
     // Replace literal '\n' in private key from environment variables
-    const privateKey = config.google.privateKey.replace(/\\n/g, '\n');
+    const privateKey = config.google.privateKey
+      .replace(/^"|"$/g, '')
+      .replace(/\\n/g, '\n');
     
     return new google.auth.JWT({
       email: config.google.clientEmail,
