@@ -21,17 +21,24 @@ export default function Header() {
   return (
     <header className="main-header" id="main-header">
       <div className="header-inner">
-        <Link href="/" className="logo-link" onClick={closeMenu} style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', textDecoration: 'none' }}>
-          <Image
+        <Link href="/" className="logo-link" onClick={closeMenu} style={{ display: 'flex', alignItems: 'center', gap: '0.875rem', textDecoration: 'none' }}>
+          <img
             src="/logo.jpg"
             alt="Event Craft Logo"
-            width={40}
-            height={40}
-            style={{ objectFit: 'contain', borderRadius: '4px' }}
-            priority
+            style={{ 
+              width: '52px', 
+              height: '52px', 
+              objectFit: 'contain', 
+              borderRadius: '8px',
+              border: '1.5px solid rgba(197, 168, 128, 0.4)',
+              boxShadow: '0 4px 10px rgba(7, 26, 61, 0.1)',
+              background: '#ffffff',
+              padding: '2px'
+            }}
           />
-          <span style={{ fontWeight: 800, fontSize: '1.2rem', letterSpacing: '0.05em', color: 'var(--navy)', fontFamily: 'var(--font-display)' }}>
-            EVENT CRAFT
+          <span style={{ fontWeight: 800, fontSize: '1.35rem', letterSpacing: '0.04em', fontFamily: 'var(--font-display)' }}>
+            <span style={{ color: 'var(--navy)' }}>EVENT </span>
+            <span style={{ color: 'var(--gold)' }}>CRAFT</span>
           </span>
         </Link>
         
