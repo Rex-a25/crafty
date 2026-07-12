@@ -21,15 +21,18 @@ export default function Header() {
   return (
     <header className="main-header" id="main-header">
       <div className="header-inner">
-        <Link href="/" className="logo-link" onClick={closeMenu}>
+        <Link href="/" className="logo-link" onClick={closeMenu} style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', textDecoration: 'none' }}>
           <Image
             src="/logo.jpg"
             alt="Event Craft Logo"
-            width={150}
-            height={45}
-            className="header-logo-img"
+            width={40}
+            height={40}
+            style={{ objectFit: 'contain', borderRadius: '4px' }}
             priority
           />
+          <span style={{ fontWeight: 800, fontSize: '1.2rem', letterSpacing: '0.05em', color: 'var(--navy)', fontFamily: 'var(--font-display)' }}>
+            EVENT CRAFT
+          </span>
         </Link>
         
         {/* Hamburger Icon */}

@@ -38,6 +38,7 @@ interface FormData {
   instagram: string;
   previousClients: string;
   areasServed: string[];
+  honeypot: string;
 }
 
 const initialFormData: FormData = {
@@ -53,11 +54,14 @@ const initialFormData: FormData = {
   instagram: '',
   previousClients: '',
   areasServed: [],
+  honeypot: '',
 };
 
 export default function VendorRegisterPage() {
   const [currentStep, setCurrentStep] = useState(1);
   const [formData, setFormData] = useState<FormData>(initialFormData);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const router = useRouter();
 
   const updateField = (field: keyof FormData, value: string) => {
@@ -88,8 +92,34 @@ export default function VendorRegisterPage() {
   const back = () => setCurrentStep((s) => Math.max(s - 1, 1));
   const goToStep = (step: number) => setCurrentStep(step);
 
-  const handleSubmit = () => {
-    router.push('/vendors/success');
+  const handleSubmit = async () => {
+    setSubmitting(true);
+    setSubmitError(null);
+    try {
+      const response = await fetch('/api/applications', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          ...formData,
+          type: 'vendor',
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok || !data.success) {
+        throw new Error(data.message || 'Submission failed. Please check your inputs.');
+      }
+
+      router.push('/vendors/success');
+    } catch (err: any) {
+      console.error('Vendor submission error:', err);
+      setSubmitError(err.message || 'An error occurred during submission. Please try again.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const yearsOptions = [
@@ -403,13 +433,32 @@ export default function VendorRegisterPage() {
               </div>
             </div>
 
+            {submitError && (
+              <div style={{ color: '#e05638', margin: '1.5rem 0 0 0', fontSize: '0.9rem', textAlign: 'center', background: 'rgba(224,86,56,0.1)', padding: '0.75rem', borderRadius: '4px' }}>
+                {submitError}
+              </div>
+            )}
+
             <div className="c-form-actions">
-              <button className="c-btn-back" onClick={back} type="button">← Back</button>
-              <button className="c-btn-next" onClick={handleSubmit} type="button">Submit Application</button>
+              <button className="c-btn-back" onClick={back} type="button" disabled={submitting}>← Back</button>
+              <button className="c-btn-next" onClick={handleSubmit} type="button" disabled={submitting}>
+                {submitting ? 'Submitting...' : 'Submit Application'}
+              </button>
             </div>
           </div>
         )}
       </div>
+
+      {/* Honeypot field for bot prevention */}
+      <input
+        type="text"
+        name="fax_number"
+        style={{ display: 'none' }}
+        tabIndex={-1}
+        autoComplete="off"
+        value={formData.honeypot}
+        onChange={(e) => updateField('honeypot', e.target.value)}
+      />
     </div>
   );
 }

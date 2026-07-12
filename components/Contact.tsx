@@ -1,21 +1,8 @@
 "use client";
-'use client';
 
-import { useState } from 'react';
+import Link from 'next/link';
 
 export default function Contact() {
-  const [formData, setFormData] = useState({ name: '', email: '', pax: '', details: '' });
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
-    setFormData(prev => ({ ...prev, [e.target.id]: e.target.value }));
-  };
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    alert(`Thank you, ${formData.name}! Your consultation request has been received. Our team will contact you shortly at ${formData.email}.`);
-    setFormData({ name: '', email: '', pax: '', details: '' });
-  };
-
   return (
     <section className="contact-section section-padding" id="contact">
       <div className="container">
@@ -42,34 +29,115 @@ export default function Contact() {
             </div>
           </div>
           <div className="contact-form-wrapper">
-            <form className="premium-form" onSubmit={handleSubmit}>
-              <div className="form-group">
-                <label htmlFor="name">Organization / Name</label>
-                <input type="text" id="name" placeholder="Enter your organization name" value={formData.name} onChange={handleChange} required />
+            <div className="contact-brand-card" style={{
+              background: 'linear-gradient(135deg, var(--navy) 0%, #061528 100%)',
+              border: '1px solid rgba(197, 168, 128, 0.2)',
+              borderRadius: 'var(--radius-lg)',
+              padding: '3rem 2.5rem',
+              textAlign: 'center',
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: '2rem',
+              boxShadow: 'var(--shadow-lg)',
+              position: 'relative',
+              overflow: 'hidden'
+            }}>
+              <div style={{
+                position: 'absolute',
+                top: '-10%',
+                right: '-10%',
+                width: '200px',
+                height: '200px',
+                background: 'radial-gradient(circle, rgba(197,168,128,0.1) 0%, transparent 70%)',
+                pointerEvents: 'none'
+              }} />
+              <div style={{
+                background: 'white',
+                borderRadius: '50%',
+                padding: '1.5rem',
+                boxShadow: '0 8px 30px rgba(0,0,0,0.25)',
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                border: '2px solid var(--gold)',
+                transition: 'transform 0.3s ease',
+              }}>
+                <img
+                  src="/logo.jpg"
+                  alt="Event Craft Seal"
+                  style={{
+                    width: '120px',
+                    height: '120px',
+                    objectFit: 'contain',
+                    borderRadius: '4px'
+                  }}
+                />
               </div>
-              <div className="form-group">
-                <label htmlFor="email">Corporate Email</label>
-                <input type="email" id="email" placeholder="name@company.com" value={formData.email} onChange={handleChange} required />
+              <div>
+                <h3 style={{
+                  color: 'var(--white)',
+                  fontFamily: 'var(--font-display)',
+                  fontSize: '1.75rem',
+                  fontWeight: 600,
+                  marginBottom: '0.75rem',
+                  letterSpacing: '0.02em'
+                }}>
+                  Design Your Experience
+                </h3>
+                <p style={{
+                  color: 'rgba(255, 255, 255, 0.7)',
+                  fontSize: '0.95rem',
+                  lineHeight: 1.6,
+                  maxWidth: '320px',
+                  margin: '0 auto'
+                }}>
+                  Select your path below to request a bespoke consultation brief or join our partner network.
+                </p>
               </div>
-              <div className="form-group">
-                <label htmlFor="pax">Expected Participants</label>
-                <select id="pax" value={formData.pax} onChange={handleChange} required>
-                  <option value="">Select participants</option>
-                  <option value="50">Up to 50 Participants</option>
-                  <option value="100">50 – 100 Participants</option>
-                  <option value="200">100 – 200+ Participants</option>
-                </select>
+              <div style={{
+                display: 'flex',
+                flexDirection: 'column',
+                width: '100%',
+                gap: '1rem',
+                marginTop: '1rem',
+                zIndex: 2
+              }}>
+                <Link href="/consultation/start" className="btn-primary" style={{
+                  background: 'var(--gold)',
+                  color: 'var(--navy)',
+                  display: 'block',
+                  textDecoration: 'none',
+                  fontWeight: 700,
+                  textAlign: 'center',
+                  padding: '1rem',
+                  borderRadius: 'var(--radius-sm)',
+                  transition: 'all 0.3s ease'
+                }}>
+                  Request Bespoke Consultation
+                </Link>
+                <Link href="/vendors/register" style={{
+                  background: 'transparent',
+                  color: 'var(--white)',
+                  border: '1px solid rgba(255, 255, 255, 0.2)',
+                  display: 'block',
+                  textDecoration: 'none',
+                  fontWeight: 600,
+                  textAlign: 'center',
+                  padding: '1rem',
+                  borderRadius: 'var(--radius-sm)',
+                  transition: 'all 0.3s ease'
+                }}>
+                  Become a Partner Vendor
+                </Link>
               </div>
-              <div className="form-group">
-                <label htmlFor="details">Event Details</label>
-                <textarea id="details" rows={4} placeholder="Tell us about your upcoming event..." value={formData.details} onChange={handleChange} required></textarea>
-              </div>
-              <button type="submit" className="btn-primary btn-submit">Initiate Consultation</button>
-            </form>
+            </div>
           </div>
         </div>
       </div>
     </section>
   );
 }
+
 
