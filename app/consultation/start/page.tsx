@@ -176,7 +176,10 @@ export default function ClientConsultationStartPage() {
       const data = await response.json();
 
       if (!response.ok || !data.success) {
-        throw new Error(data.message || 'Submission failed. Please check your inputs.');
+        const errorMsg = data.errors && data.errors.length > 0
+          ? `Validation error: ${data.errors.join(' | ')}`
+          : (data.message || 'Submission failed. Please check your inputs.');
+        throw new Error(errorMsg);
       }
 
       router.push('/consultation/success');

@@ -7,7 +7,17 @@ export const VendorSchema = z.object({
   email: z.string().email('Invalid email address'),
   phone: z.string().min(7, 'Phone number must be at least 7 characters').max(20),
   address: z.string().min(5, 'Address must be at least 5 characters').max(200),
-  website: z.string().url('Invalid website URL').optional().or(z.literal('')),
+  website: z.preprocess(
+    (val) => {
+      if (typeof val !== 'string' || val.trim() === '') return '';
+      let url = val.trim();
+      if (!/^https?:\/\//i.test(url)) {
+        url = `https://${url}`;
+      }
+      return url;
+    },
+    z.string().url('Invalid website URL').optional().or(z.literal(''))
+  ),
   categories: z.array(z.string()).min(1, 'Select at least one category'),
   yearsInBusiness: z.enum(['1-2', '3-5', '6-10', '10+']),
   portfolioLinks: z.string().max(1000).optional(),
