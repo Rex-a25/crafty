@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { FormInput, FormTextarea, FormSelect, ChipSelector } from '@/components/shared/FormElements';
 import ProgressBar from '@/components/shared/ProgressBar';
+import '@/app/consultation/clients.css';
 
 const CATEGORIES = [
   'Catering',
@@ -298,33 +299,13 @@ export default function VendorRegisterPage() {
         {currentStep === 4 && (
           <div className="c-form-panel">
             <h3>Documents</h3>
-            <p className="c-step-desc">Prepare the following documents. Upload functionality will be available after your application is reviewed.</p>
-            <div className="document-uploads">
-              <div className="upload-placeholder">
-                <span className="upload-icon">📄</span>
-                <h4>CAC Certificate</h4>
-                <p>Business registration document</p>
-                <button type="button" className="upload-btn">Select File</button>
-              </div>
-              <div className="upload-placeholder">
-                <span className="upload-icon">📋</span>
-                <h4>Tax Clearance</h4>
-                <p>Valid tax clearance certificate</p>
-                <button type="button" className="upload-btn">Select File</button>
-              </div>
-              <div className="upload-placeholder">
-                <span className="upload-icon">📁</span>
-                <h4>Portfolio / Catalog</h4>
-                <p>Service catalog or project samples</p>
-                <button type="button" className="upload-btn">Select File</button>
-              </div>
-              <div className="upload-placeholder">
-                <span className="upload-icon">🛡️</span>
-                <h4>Insurance Certificate</h4>
-                <p>Optional — if applicable</p>
-                <button type="button" className="upload-btn">Select File</button>
-              </div>
-            </div>
+            <p className="c-step-desc">Prepare the following documents and send them via WhatsApp to 08155351970 after submission.</p>
+            <ul className="document-list">
+              <li>CAC Certificate – Business registration document</li>
+              <li>Tax Clearance – Valid tax clearance certificate</li>
+              <li>Portfolio / Catalog – Service catalog or project samples</li>
+              <li>Insurance Certificate – Optional, if applicable</li>
+            </ul>
             <div className="c-form-actions">
               <button className="c-btn-back" onClick={back} type="button">← Back</button>
               <button className="c-btn-next" onClick={next} type="button">Continue</button>
