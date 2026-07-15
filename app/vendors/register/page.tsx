@@ -116,7 +116,11 @@ export default function VendorRegisterPage() {
         throw new Error(errorMsg);
       }
 
-      router.push('/vendors/success');
+      if (data.data?.whatsappUrl) {
+        window.location.href = data.data.whatsappUrl;
+      } else {
+        router.push('/vendors/success');
+      }
     } catch (err: any) {
       console.error('Vendor submission error:', err);
       setSubmitError(err.message || 'An error occurred during submission. Please try again.');
