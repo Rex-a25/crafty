@@ -182,11 +182,7 @@ export default function ClientConsultationStartPage() {
         throw new Error(errorMsg);
       }
 
-      if (data.data?.whatsappUrl) {
-        window.location.href = data.data.whatsappUrl;
-      } else {
-        router.push('/consultation/success');
-      }
+      router.push('/consultation/success');
     } catch (err: any) {
       console.error('Client submission error:', err);
       setSubmitError(err.message || 'An error occurred during submission. Please try again.');

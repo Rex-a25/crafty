@@ -43,7 +43,7 @@ export async function POST(req: NextRequest) {
     // 5. Delegate request processing to ApplicationService
     const serviceResult = await applicationService.processApplication(validationResult.data);
 
-    return successResponse(serviceResult.message, { whatsappUrl: serviceResult.whatsappUrl });
+    return successResponse(serviceResult.message);
   } catch (error: any) {
     console.error('[API ERROR] Unhandled exception occurred:', error);
     // Hide internal system stack traces from client responses
