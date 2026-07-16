@@ -7,7 +7,7 @@ export default function Hero() {
       <div className="container">
         <div className="hero-grid">
           <div className="hero-content">
-            <span className="text-eyebrow"> Abuja, Nigeria</span>
+            <span className="text-eyebrow">📍 Abuja, Nigeria</span>
             <h1 className="title-display hero-title">The Corporate<br />Standard.</h1>
             <p className="text-body-large">
               Your trusted partner for corporate events in Nigeria. We engineer impeccable experiences with an exclusive focus on organizational excellence.
