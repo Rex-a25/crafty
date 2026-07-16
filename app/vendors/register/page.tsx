@@ -299,7 +299,7 @@ export default function VendorRegisterPage() {
         {currentStep === 4 && (
           <div className="c-form-panel">
             <h3>Documents</h3>
-            <p className="c-step-desc">Prepare the following documents and send them via WhatsApp to 08155351970 after submission.</p>
+            <p className="c-step-desc">Prepare the following documents as they will be requested via submission on whatsapp.</p>
             <ul className="document-list">
               <li>CAC Certificate – Business registration document</li>
               <li>Tax Clearance – Valid tax clearance certificate</li>

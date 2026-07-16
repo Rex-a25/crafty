@@ -8,7 +8,7 @@ export class ApplicationService {
   private repository = new GoogleSheetsRepository();
 
   private generateWhatsAppUrl(app: Application): string {
-    const whatsappNumber = '2349045663078';
+    const whatsappNumber = '09045663078';
     let text = '';
 
     if (app.type === 'vendor') {
